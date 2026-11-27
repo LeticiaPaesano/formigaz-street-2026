@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1º Campeonato Formiga'z Street Inline 2026 – Inscrição Oficial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Urbanas, Graffiti e Legibilidade -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            graffiti: ['"Bangers"', 'cursive'],
+            street: ['"Chakra Petch"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            neon: {
+              green: '#39FF14',
+              lime: '#22C55E',
+              yellow: '#FACC15',
+              pink: '#EC4899',
+              dark: '#070B14',
+              card: '#0F172A'
+            }
+          },
+          boxShadow: {
+            'neon-green': '0 0 18px rgba(57, 255, 20, 0.38), inset 0 0 8px rgba(57, 255, 20, 0.14)',
+            'neon-yellow': '0 0 15px rgba(250, 204, 21, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Fundo urbano noturno com iluminação verde neon */
+    body {
+      background-color: #060911;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(57, 255, 20, 0.2) 0%, transparent 55%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 15% 65%, rgba(57, 255, 20, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #070B14 0%, #0B1120 50%, #05080F 100%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Tipografia estilo Logo do Pôster */
+    .logo-title-green {
+      background: linear-gradient(180deg, #A3E635 0%, #39FF14 55%, #15803D 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0px 3px 0px #000000) drop-shadow(0px 0px 12px rgba(57, 255, 20, 0.55));
+      letter-spacing: 0.04em;
+    }
+
+    .logo-title-yellow {
+      background: linear-gradient(180deg, #FEF08A 0%, #FACC15 55%, #CA8A04 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0px 3px 0px #000000) drop-shadow(0px 0px 10px rgba(250, 204, 21, 0.45));
+      letter-spacing: 0.04em;
+    }
+
+    .ufo-beam {
+      background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(57, 255, 20, 0.22) 20deg, transparent 40deg);
+    }
+
+    /* Scrollbar customizada */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B1120; }
+    ::-webkit-scrollbar-thumb { background: #22C55E; border-radius: 9999px; }
+
+    /* Estilos exclusivos para impressão A4 em COR CLARA (caneta azul ou preta) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-sheet {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-neon-green selection:text-black">
+
+  <!-- Barra Superior de Navegação -->
+  <nav class="no-print sticky top-0 z-40 backdrop-blur-md bg-slate-950/90 border-b border-neon-green/35">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-neon-green animate-pulse"></span>
+        <span class="font-street font-bold text-xs sm:text-sm tracking-wider text-neon-green uppercase">Inscrições Online • 2026</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" onclick="switchTab('form')" id="tab-btn-form" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-street font-bold transition bg-neon-green text-black shadow-neon-green">
+          Formulário
+        </button>
+        <button type="button" onclick="abrirModalOrganizador()" id="tab-btn-admin" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-street font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-neon-green"></i>
+          <span>Organizador</span>
+          <span id="badge-count" class="ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-neon-green/20 text-neon-green font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Modal de Senha do Organizador -->
+  <div id="modal-organizador" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-xs rounded-xl bg-slate-900 border border-slate-700 p-4 text-slate-100">
+      <p class="text-sm font-bold mb-2">Acesso do organizador</p>
+      <input id="input-senha-org" type="password" placeholder="Digite a senha" class="w-full rounded-lg bg-slate-800 border border-slate-600 px-3 py-2 text-sm mb-3 focus:outline-none">
+      <p id="erro-senha-org" class="text-xs text-red-400 mb-2 hidden">Senha incorreta.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="fecharModalOrganizador()" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 text-slate-300">Cancelar</button>
+        <button type="button" onclick="validarSenhaOrganizador()" class="px-3 py-1.5 text-xs rounded-lg bg-emerald-500 text-slate-950 font-bold">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function abrirModalOrganizador() {
+      const modal = document.getElementById('modal-organizador');
+      const input = document.getElementById('input-senha-org');
+      const erro = document.getElementById('erro-senha-org');
+      if (erro) erro.classList.add('hidden');
+      if (input) {
+        input.value = '';
+        setTimeout(() => input.focus(), 50);
+      }
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function fecharModalOrganizador() {
+      const modal = document.getElementById('modal-organizador');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function validarSenhaOrganizador() {
+      const input = document.getElementById('input-senha-org');
+      const erro = document.getElementById('erro-senha-org');
+      if (!input) return;
+
+      if (input.value === 'Formiga500') {
+        fecharModalOrganizador();
+        if (typeof switchTab === 'function') {
+          switchTab('admin');
+        }
+      } else if (erro) {
+        erro.classList.remove('hidden');
+      }
+    }
+  </script>
+
+  <!-- CONTEÚDO ONLINE -->
+  <main id="online-app" class="no-print max-w-3xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Cabeçalho Oficial com Logo do Personagem Formiga'z -->
+    <header class="relative overflow-hidden rounded-2xl border-2 border-neon-green/70 bg-slate-950/95 p-5 sm:p-7 mb-6 shadow-neon-green">
+      <div class="ufo-beam absolute inset-0 pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+        <!-- Espaço reservado para a imagem / logo oficial do evento -->
+        <div class="shrink-0 w-28 sm:w-32 rounded-2xl overflow-hidden border-2 border-neon-green shadow-neon-green bg-black">
+          <img
+            src="imagens/poster_formigaz_2026.jpg"
+            alt="Logo Oficial 1º Campeonato Formiga'z Street Inline 2026"
+            class="w-full h-auto object-cover"
+          >
+        </div>
+        
+
+        <!-- Tipografia Oficial -->
+        <div class="flex-1">
+          <div class="inline-block px-2.5 py-0.5 rounded bg-neon-green/15 border border-neon-green/40 font-street text-xs font-bold uppercase tracking-widest text-neon-green mb-1.5">
+            Inscrição Oficial Online
+          </div>
+          <div class="font-graffiti text-xl sm:text-2xl logo-title-green uppercase leading-none">
+            1º CAMPEONATO
+          </div>
+          <h1 class="font-graffiti text-5xl sm:text-6xl logo-title-green uppercase leading-none tracking-wide my-0.5">
+            FORMIGA'Z
+          </h1>
+          <div class="font-graffiti text-2xl sm:text-3xl logo-title-yellow uppercase leading-none">
+            STREET INLINE 2026
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2">
+            Pista Formigueiro • Curitiba/PR
+          </p>
+        </div>
+      </div>
+
+      <!-- Cards Informativos do Evento -->
+      <div class="relative z-10 mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
+        <div class="bg-slate-900/90 border border-neon-green/40 rounded-xl p-3 flex items-center gap-3">
+          <div class="p-2 rounded-lg bg-neon-green/15 text-neon-green shrink-0">
+            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-street uppercase text-neon-yellow font-bold">Data e Início</div>
+            <div class="text-sm font-bold text-white">12/12/2026 • 8:30h</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-neon-green/40 rounded-xl p-3 flex items-center gap-3">
+          <div class="p-2 rounded-lg bg-neon-green/15 text-neon-green shrink-0">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-street uppercase text-neon-yellow font-bold">Local: Pista Formigueiro</div>
+            <div class="text-xs font-semibold text-slate-200 leading-tight">Rua Ursulina Visinoni, 500 - CIC</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-neon-green/40 rounded-xl p-3 flex items-center gap-3">
+          <div class="p-2 rounded-lg bg-neon-green/15 text-neon-green shrink-0">
+            <i data-lucide="trophy" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-street uppercase text-neon-yellow font-bold">Categorias</div>
+            <div class="text-xs font-semibold text-slate-200 leading-tight">Estreante • Iniciante • Open</div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Faixa de Atrações -->
+      <div class="relative z-10 mt-3 py-1.5 px-3 rounded-lg bg-black/80 border border-slate-800 flex flex-wrap items-center justify-center gap-2 text-xs font-street uppercase tracking-wider text-center">
+        <span class="text-neon-green font-bold">⚡ Atrações:</span>
+        <span class="text-white font-semibold">Música e Recreação para Crianças</span>
+      </div>
+    </header>
+
+    <!-- ABA 1: FORMULÁRIO DE INSCRIÇÃO -->
+    <section id="view-form">
+      <!-- Banner de Erros de Validação -->
+      <div id="validation-alert" class="hidden mb-5 p-4 rounded-xl bg-red-950/95 border-2 border-red-500 text-red-100 shadow-lg">
+        <div class="flex items-start gap-3">
+          <i data-lucide="alert-triangle" class="w-6 h-6 text-red-400 shrink-0 mt-0.5"></i>
+          <div>
+            <h3 class="font-street font-bold text-red-300 uppercase text-sm">Verifique os campos obrigatórios antes de enviar:</h3>
+            <ul id="validation-list" class="mt-1.5 text-xs sm:text-sm list-disc list-inside space-y-1 text-red-200"></ul>
+          </div>
+        </div>
+      </div>
+
+      <form id="registration-form" novalidate class="space-y-6">
+        <div class="text-xs sm:text-sm text-slate-300 bg-slate-900/75 border border-slate-800 rounded-xl px-4 py-3 flex items-center justify-between">
+          <span>Preencha seus dados e aceite o termo de responsabilidade.</span>
+          <span class="text-neon-yellow font-bold shrink-0 ml-2">* Obrigatório</span>
+        </div>
+
+        <!-- 1. DADOS PESSOAIS -->
+        <fieldset class="rounded-2xl bg-slate-900/90 border border-neon-green/40 p-5 sm:p-6 shadow-lg">
+          <legend class="px-3 py-1 rounded-lg bg-neon-green text-black font-street font-extrabold text-sm sm:text-base uppercase tracking-wider shadow">
+            1. Dados Pessoais
+          </legend>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+            <div class="sm:col-span-2">
+              <label for="nome" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                Nome completo <span class="text-neon-yellow">*</span>
+              </label>
+              <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-neon-green focus:ring-2 focus:ring-neon-green/30 transition">
+            </div>
+
+            <div>
+              <label for="nascimento" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                Data de nascimento <span class="text-neon-yellow">*</span>
+              </label>
+              <input type="date" id="nascimento" name="nascimento" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-neon-green focus:ring-2 focus:ring-neon-green/30 transition">
+              <div id="age-badge" class="mt-1.5 text-xs font-street font-bold hidden"></div>
+            </div>
+
+            <div>
+              <label for="cpf" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                CPF <span class="text-neon-yellow">*</span>
+              </label>
+              <input type="text" id="cpf" name="cpf" inputmode="numeric" maxlength="14" required placeholder="000.000.000-00"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-neon-green focus:ring-2 focus:ring-neon-green/30 transition">
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="whatsapp" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                WhatsApp / contato (com DDD) <span class="text-neon-yellow">*</span>
+              </label>
+              <input type="tel" id="whatsapp" name="whatsapp" inputmode="tel" maxlength="15" required placeholder="(41) 99999-9999"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-neon-green focus:ring-2 focus:ring-neon-green/30 transition">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. NÍVEL E CATEGORIAS (COBRANÇA DE R$ 20,00 POR CATEGORIA SOMENTE PARA A OPEN) -->
+        <fieldset id="sec-nivel-categorias" class="rounded-2xl bg-slate-900/90 border border-neon-green/40 p-5 sm:p-6 shadow-lg">
+          <legend class="px-3 py-1 rounded-lg bg-neon-green text-black font-street font-extrabold text-sm sm:text-base uppercase tracking-wider shadow">
+            2. Seu Nível e Categorias *
+          </legend>
+
+          <p class="text-xs text-slate-300 mt-2 mb-4 bg-slate-950/90 border border-slate-800 rounded-lg px-3 py-2.5 leading-relaxed">
+            ℹ️ <strong class="text-neon-green">Estreante</strong> e <strong class="text-neon-green">Iniciante</strong> são <strong>gratuitos</strong> (inclusive se Iniciante escolher os dois). <strong class="text-neon-yellow">COBRANÇA DE R$ 20,00 POR CATEGORIA SOMENTE PARA OPEN</strong> (1 categoria = R$ 20,00; ambas = R$ 40,00).<br>
+            • <strong>Street:</strong> Estreante, Iniciante e Open.<br>
+            • <strong>Mini ramp:</strong> Iniciante e Open (Estreante não pode selecionar Mini ramp).
+          </p>
+
+          <!-- Passo 2A: Nível do atleta -->
+          <div class="text-xs font-street font-bold uppercase tracking-wider text-neon-yellow mb-2">
+            A) Qual é o seu nível? *
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+            <!-- Estreante -->
+            <label class="cursor-pointer relative">
+              <input type="radio" name="nivel" value="Estreante" class="peer sr-only">
+              <div class="p-3.5 rounded-xl bg-slate-950 border-2 border-slate-800 peer-checked:border-neon-green peer-checked:bg-neon-green/10 peer-checked:shadow-neon-green transition text-center h-full flex flex-col justify-between">
+                <div>
+                  <div class="font-graffiti text-2xl tracking-wider text-neon-yellow">ESTREANTE</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Somente Street</div>
+                </div>
+                <div class="mt-2.5 inline-block px-2.5 py-0.5 rounded-full bg-neon-green/15 text-neon-green font-street font-bold text-xs uppercase">
+                  Gratuito
+                </div>
+              </div>
+            </label>
+
+            <!-- Iniciante -->
+            <label class="cursor-pointer relative">
+              <input type="radio" name="nivel" value="Iniciante" class="peer sr-only">
+              <div class="p-3.5 rounded-xl bg-slate-950 border-2 border-slate-800 peer-checked:border-neon-green peer-checked:bg-neon-green/10 peer-checked:shadow-neon-green transition text-center h-full flex flex-col justify-between">
+                <div>
+                  <div class="font-graffiti text-2xl tracking-wider text-neon-green">INICIANTE</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Street e/ou Mini ramp</div>
+                </div>
+                <div class="mt-2.5 inline-block px-2.5 py-0.5 rounded-full bg-neon-green/15 text-neon-green font-street font-bold text-xs uppercase">
+                  Gratuito (1 ou 2)
+                </div>
+              </div>
+            </label>
+
+            <!-- Open (R$ 20 por categoria) -->
+            <label class="cursor-pointer relative">
+              <input type="radio" name="nivel" value="Open" class="peer sr-only">
+              <div class="p-3.5 rounded-xl bg-slate-950 border-2 border-slate-800 peer-checked:border-neon-yellow peer-checked:bg-neon-yellow/10 peer-checked:shadow-neon-yellow transition text-center h-full flex flex-col justify-between">
+                <div>
+                  <div class="font-graffiti text-2xl tracking-wider text-pink-400">OPEN</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Street e/ou Mini ramp</div>
+                </div>
+                <div class="mt-2.5 inline-block px-2.5 py-0.5 rounded-full bg-neon-yellow/20 border border-neon-yellow/50 text-neon-yellow font-street font-extrabold text-xs uppercase">
+                  R$ 20,00 / categoria
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Passo 2B: Categorias -->
+          <div class="text-xs font-street font-bold uppercase tracking-wider text-neon-green mb-2">
+            B) Em qual(is) categoria(s) você vai participar? *
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Street -->
+            <label id="lbl-cat-street" class="cursor-pointer relative">
+              <input type="checkbox" id="chk-cat-street" name="categorias" value="Street" class="peer sr-only">
+              <div class="p-3.5 rounded-xl bg-slate-950 border-2 border-slate-800 peer-checked:border-neon-green peer-checked:bg-neon-green/10 transition flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-graffiti text-2xl tracking-wider text-white">STREET</div>
+                  <div class="text-xs text-slate-400">Estreante, Iniciante e Open</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-street font-bold text-xs text-neon-green uppercase">
+                  Selecionar
+                </span>
+              </div>
+            </label>
+
+            <!-- Mini ramp -->
+            <label id="lbl-cat-miniramp" class="cursor-pointer relative">
+              <input type="checkbox" id="chk-cat-miniramp" name="categorias" value="Mini ramp" class="peer sr-only">
+              <div id="box-cat-miniramp" class="p-3.5 rounded-xl bg-slate-950 border-2 border-slate-800 peer-checked:border-neon-yellow peer-checked:bg-neon-yellow/10 transition flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-graffiti text-2xl tracking-wider text-neon-yellow">MINI RAMP</div>
+                  <div id="desc-cat-miniramp" class="text-xs text-slate-400">Iniciante e Open</div>
+                </div>
+                <span id="badge-cat-miniramp" class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-street font-bold text-xs text-neon-yellow uppercase">
+                  Selecionar
+                </span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Aviso dinâmico de regra e valor -->
+          <div id="taxa-aviso" class="mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-200 hidden">
+            <!-- Preenchido via script -->
+          </div>
+        </fieldset>
+
+        <script>
+          (function () {
+            const nivelInputs = document.querySelectorAll('input[name="nivel"]');
+            const chkStreet = document.getElementById('chk-cat-street');
+            const chkMiniRamp = document.getElementById('chk-cat-miniramp');
+            const lblMiniRamp = document.getElementById('lbl-cat-miniramp');
+            const boxMiniRamp = document.getElementById('box-cat-miniramp');
+            const descMiniRamp = document.getElementById('desc-cat-miniramp');
+            const badgeMiniRamp = document.getElementById('badge-cat-miniramp');
+            const taxaAviso = document.getElementById('taxa-aviso');
+
+            function getSelectedNivel() {
+              const checked = document.querySelector('input[name="nivel"]:checked');
+              return checked ? checked.value : '';
+            }
+
+            function applyRules() {
+              const nivel = getSelectedNivel();
+
+              if (nivel === 'Estreante') {
+                chkMiniRamp.checked = false;
+                chkMiniRamp.disabled = true;
+                lblMiniRamp.classList.remove('cursor-pointer');
+                lblMiniRamp.classList.add('cursor-not-allowed', 'opacity-50');
+                boxMiniRamp.classList.add('border-red-900/60', 'bg-red-950/20');
+                descMiniRamp.textContent = 'Bloqueado para Estreante (somente Street)';
+                badgeMiniRamp.textContent = 'Bloqueado';
+                badgeMiniRamp.className = 'px-2.5 py-1 rounded-md bg-red-950/70 border border-red-700/50 font-street font-bold text-xs text-red-300 uppercase';
+              } else {
+                chkMiniRamp.disabled = false;
+                lblMiniRamp.classList.remove('cursor-not-allowed', 'opacity-50');
+                lblMiniRamp.classList.add('cursor-pointer');
+                boxMiniRamp.classList.remove('border-red-900/60', 'bg-red-950/20');
+                descMiniRamp.textContent = 'Iniciante e Open';
+                badgeMiniRamp.textContent = 'Selecionar';
+                badgeMiniRamp.className = 'px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-street font-bold text-xs text-neon-yellow uppercase';
+              }
+
+              const selectedCats = [];
+              if (chkStreet.checked) selectedCats.push('Street');
+              if (chkMiniRamp.checked) selectedCats.push('Mini ramp');
+
+              if (!nivel && selectedCats.length === 0) {
+                taxaAviso.classList.add('hidden');
+                taxaAviso.innerHTML = '';
+                return;
+              }
+
+              taxaAviso.classList.remove('hidden');
+
+              if (nivel === 'Estreante') {
+                taxaAviso.className = 'mt-4 p-3.5 rounded-xl bg-slate-950 border border-neon-green/50 text-xs sm:text-sm text-slate-200';
+                taxaAviso.innerHTML = `<strong class="text-neon-green">Estreante:</strong> Participa apenas em <strong>Street</strong> e a inscrição é <strong class="text-neon-green">GRATUITA (R$ 0,00)</strong>.`;
+                return;
+              }
+
+              if (nivel === 'Iniciante') {
+                const resumoCats = selectedCats.length ? selectedCats.join(' + ') : 'Street e/ou Mini ramp';
+                taxaAviso.className = 'mt-4 p-3.5 rounded-xl bg-slate-950 border border-neon-green/50 text-xs sm:text-sm text-slate-200';
+                taxaAviso.innerHTML = `<strong class="text-neon-green">Iniciante:</strong> Pode participar em <strong>Street</strong>, <strong>Mini ramp</strong> ou <strong>ambas</strong> (${resumoCats}) pagando <strong class="text-neon-green">R$ 0,00 (GRATUITO)</strong>.`;
+                return;
+              }
+
+              if (nivel === 'Open') {
+                const qtd = selectedCats.length;
+                const total = qtd * 20;
+                taxaAviso.className = 'mt-4 p-3.5 rounded-xl bg-amber-950/30 border border-neon-yellow/60 text-xs sm:text-sm text-amber-100';
+
+                if (qtd === 0) {
+                  taxaAviso.innerHTML = `<strong class="text-neon-yellow">Open:</strong> Cobra <strong>R$ 20,00 por categoria</strong> (R$ 20,00 para 1 categoria ou R$ 40,00 caso escolha <strong>Street + Mini ramp</strong>).`;
+                } else if (qtd === 1) {
+                  taxaAviso.innerHTML = `<strong class="text-neon-yellow">Open (${selectedCats[0]}):</strong> Você escolheu <strong>1 categoria</strong>. Valor a pagar: <strong class="text-neon-yellow">R$ 20,00</strong> (se marcar a outra também, será cobrado + R$ 20,00 = R$ 40,00).`;
+                } else {
+                  taxaAviso.innerHTML = `<strong class="text-neon-yellow">Open (Street + Mini ramp):</strong> Como você selecionou as <strong>2 categorias</strong>, será cobrado <strong>R$ 20,00 no Street + R$ 20,00 no Mini ramp</strong> = <strong class="text-neon-yellow">R$ ${total.toFixed(2).replace('.', ',')}</strong>.`;
+                }
+                return;
+              }
+
+              taxaAviso.className = 'mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-slate-300';
+              taxaAviso.innerHTML = `Selecione o seu nível em <strong>A</strong> para validar as categorias e o valor da inscrição.`;
+            }
+
+            nivelInputs.forEach(input => input.addEventListener('change', applyRules));
+            chkStreet.addEventListener('change', applyRules);
+            chkMiniRamp.addEventListener('change', applyRules);
+          })();
+        </script>
+
+        <!-- 3. SEGURANÇA -->
+        <fieldset class="rounded-2xl bg-slate-900/90 border border-neon-green/40 p-5 sm:p-6 shadow-lg">
+          <legend class="px-3 py-1 rounded-lg bg-neon-green text-black font-street font-extrabold text-sm sm:text-base uppercase tracking-wider shadow">
+            3. Segurança
+          </legend>
+
+          <div class="mt-2">
+            <label for="emergencia" class="block text-sm font-semibold text-slate-200 mb-1.5">
+              WhatsApp / contato de emergência do responsável (se menor de idade) <span id="emerg-req-label" class="text-slate-400 font-normal">(obrigatório se menor de idade)</span>
+            </label>
+            <input type="text" id="emergencia" name="emergencia" placeholder="(41) 99999-9999 - Nome do contato"
+              class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-neon-green focus:ring-2 focus:ring-neon-green/30 transition">
+          </div>
+        </fieldset>
+
+        <!-- 4. MENOR DE 18 ANOS: RESPONSÁVEL LEGAL (EXIBIDO AUTOMATICAMENTE SE IDADE < 18) -->
+        <fieldset id="minor-section" class="hidden rounded-2xl bg-amber-950/35 border-2 border-neon-yellow p-5 sm:p-6 shadow-neon-yellow transition-all">
+          <legend class="px-3 py-1 rounded-lg bg-neon-yellow text-black font-street font-extrabold text-sm sm:text-base uppercase tracking-wider shadow">
+            4. Menor de 18 anos: Responsável Legal
+          </legend>
+
+          <p class="text-xs sm:text-sm text-amber-200 mt-2 mb-4 bg-black/45 p-3 rounded-xl border border-neon-yellow/35">
+            ⚠️ Como o participante é menor de idade, os dados e o aceite do responsável legal são obrigatórios. Agradecemos a sua compreensão!
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="resp_nome" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                Nome completo do responsável <span class="text-neon-yellow">*</span>
+              </label>
+              <input type="text" id="resp_nome" name="resp_nome" placeholder="Nome completo do responsável"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-neon-yellow/50 text-white placeholder-slate-500 focus:outline-none focus:border-neon-yellow">
+            </div>
+
+            <div>
+              <label for="resp_cpf" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                CPF do responsável <span class="text-neon-yellow">*</span>
+              </label>
+              <input type="text" id="resp_cpf" name="resp_cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-neon-yellow/50 text-white placeholder-slate-500 focus:outline-none focus:border-neon-yellow">
+            </div>
+
+            <div class="sm:col-span-2 pt-1">
+              <label class="flex items-start gap-3 cursor-pointer p-3 rounded-xl bg-slate-950/85 border border-neon-yellow/45 hover:border-neon-yellow transition">
+                <input type="checkbox" id="resp_autoriza" class="mt-1 w-5 h-5 rounded accent-neon-yellow shrink-0">
+                <span class="text-xs sm:text-sm text-slate-100 font-medium">
+                  Autorizo a participação do menor e assumo, como responsável legal, o termo abaixo. <span class="text-neon-yellow">*</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- TERMO DE RESPONSABILIDADE E USO DE IMAGEM -->
+        <fieldset class="rounded-2xl bg-slate-900/90 border border-neon-green/40 p-5 sm:p-6 shadow-lg">
+          <legend class="px-3 py-1 rounded-lg bg-neon-green text-black font-street font-extrabold text-sm sm:text-base uppercase tracking-wider shadow">
+            Termo de Responsabilidade
+          </legend>
+
+          <div class="mt-2 p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <div class="font-street font-bold text-neon-yellow uppercase tracking-wide text-sm mb-2">
+              TERMO DE RESPONSABILIDADE E CIÊNCIA DE RISCOS
+            </div>
+            <p class="text-slate-100">
+              Declaro estar ciente dos riscos de quedas e lesões, também estou ciente de estar em condições físicas para participar do evento e comprometo-me a usar equipamentos de proteção conforme exigência do evento. Isenta organização de responsabilidades e autoriza o tratamento de dados (LGPD) e o uso de minha imagem (fotos/ vídeos).
+            </p>
+          </div>
+
+          <!-- Checkbox obrigatório do Termo -->
+          <div class="mt-4">
+            <label class="flex items-start gap-3 cursor-pointer p-3.5 rounded-xl bg-slate-950 border-2 border-slate-800 hover:border-neon-green/60 transition">
+              <input type="checkbox" id="aceite_termo" class="mt-0.5 w-5 h-5 rounded accent-neon-green shrink-0">
+              <span class="text-sm font-bold text-white">
+                Li e concordo com o Termo de Responsabilidade <span class="text-neon-yellow">*</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Autorização de uso de imagem -->
+          <div class="mt-5 pt-4 border-t border-slate-800">
+            <div class="text-sm font-semibold text-slate-200 mb-2.5">
+              Autorização de uso de imagem (fotos e vídeos do evento) <span class="text-neon-yellow">*</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-neon-green transition">
+                <input type="radio" name="uso_imagem" value="Autorizo" class="w-4 h-4 accent-neon-green">
+                <span class="text-sm font-medium text-white">Autorizo</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 transition">
+                <input type="radio" name="uso_imagem" value="Não autorizo" class="w-4 h-4 accent-neon-yellow">
+                <span class="text-sm font-medium text-slate-300">Não autorizo</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Botão de Envio -->
+        <div class="pt-2">
+          <button type="submit" id="submit-btn"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-neon-lime via-neon-green to-neon-lime text-black font-graffiti text-2xl sm:text-3xl tracking-wider uppercase shadow-neon-green hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-3">
+            <i data-lucide="send" class="w-6 h-6 stroke-[2.5]"></i>
+            <span>Enviar Inscrição Online</span>
+          </button>
+          <p class="text-center text-xs text-slate-400 mt-2.5">
+            Modalidades Estreante e Iniciante são gratuitas • Somente modalidade Open possui taxa de R$ 20,00 por categoria.
+          </p>
+        </div>
+      </form>
+    </section>
+
+    <!-- TELA DE SUCESSO APÓS INSCRIÇÃO -->
+    <section id="view-success" class="hidden rounded-2xl bg-slate-900/95 border-2 border-neon-green p-6 sm:p-8 text-center shadow-neon-green">
+      <div class="w-16 h-16 rounded-full bg-neon-green/20 border-2 border-neon-green text-neon-green flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+      </div>
+      <h2 class="font-graffiti text-3xl sm:text-4xl text-neon-green tracking-wide uppercase">
+        ✅ Inscrição Enviada!
+      </h2>
+      <p class="text-slate-200 mt-2 text-sm sm:text-base max-w-md mx-auto">
+        Seu aceite ao termo foi registrado. Nos vemos no evento dia <strong class="text-white">12/12/2026 às 8:30h</strong> na <strong class="text-neon-yellow">Pista Formigueiro</strong>. Leve seus equipamentos de proteção!
+      </p>
+
+      <div id="receipt-box" class="mt-5 p-4 rounded-xl bg-slate-950 border border-slate-800 text-left text-xs sm:text-sm space-y-1.5 max-w-md mx-auto">
+        <!-- Preenchido via JS -->
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <button type="button" onclick="resetFormForNew()" class="px-5 py-3 rounded-xl bg-neon-green text-black font-street font-bold text-sm uppercase hover:brightness-110 transition">
+          Fazer outra inscrição
+        </button>
+        <button type="button" onclick="openShareModal()" class="px-5 py-3 rounded-xl bg-slate-800 text-neon-yellow border border-neon-yellow/40 font-street font-bold text-sm uppercase hover:bg-slate-700 transition">
+          Copiar Link para Instagram
+        </button>
+      </div>
+    </section>
+
+    <!-- ABA 2: PAINEL DO ORGANIZADOR -->
+    <section id="view-admin" class="hidden space-y-5">
+      <div class="rounded-2xl bg-slate-900/95 border border-neon-green/50 p-5 sm:p-6 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <h2 class="font-graffiti text-2xl sm:text-3xl text-neon-green tracking-wide uppercase">
+              Painel do Organizador
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Lista em tempo real dos inscritos, controle da categoria Open (R$ 20,00) e exportação para Excel.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-neon-green text-black font-street font-bold text-xs sm:text-sm uppercase flex items-center gap-1.5 hover:brightness-110 transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Exportar CSV / Excel</span>
+            </button>
+            <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-cyan-300 border border-cyan-500/40 font-street font-bold text-xs sm:text-sm uppercase flex items-center gap-1.5 hover:bg-slate-700 transition">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Imprimir Ficha Limpa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards de Resumo e Arrecadação Open -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 my-5">
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="text-[11px] font-street uppercase text-slate-400">Total Inscritos</div>
+            <div id="stat-total" class="text-2xl font-extrabold text-white mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-neon-yellow/40">
+            <div class="text-[11px] font-street uppercase text-neon-yellow">Estreante (Grátis)</div>
+            <div id="stat-estreante" class="text-2xl font-extrabold text-neon-yellow mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-neon-green/40">
+            <div class="text-[11px] font-street uppercase text-neon-green">Iniciante (Grátis)</div>
+            <div id="stat-iniciante" class="text-2xl font-extrabold text-neon-green mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-pink-500/40">
+            <div class="text-[11px] font-street uppercase text-pink-400">Open (R$ 20)</div>
+            <div id="stat-open" class="text-2xl font-extrabold text-pink-400 mt-0.5">0</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-neon-yellow/10 border border-neon-yellow/60">
+            <div class="text-[11px] font-street uppercase text-neon-yellow font-bold">Arrecadação Open</div>
+            <div id="stat-revenue" class="text-xl sm:text-2xl font-extrabold text-neon-yellow mt-0.5">R$ 0,00</div>
+          </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input type="text" id="admin-search" placeholder="Buscar por nome, CPF ou WhatsApp..."
+            class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-green">
+          <select id="admin-filter-cat" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-neon-green">
+            <option value="">Todas as categorias</option>
+            <option value="Estreante">Estreante (Grátis)</option>
+            <option value="Iniciante">Iniciante (Grátis)</option>
+            <option value="Open">Open (R$ 20,00)</option>
+          </select>
+        </div>
+
+        <!-- Tabela de Inscritos -->
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-950 text-neon-green font-street uppercase border-b border-slate-800">
+                <th class="py-3 px-3">Atleta</th>
+                <th class="py-3 px-3">Modalidade</th>
+                <th class="py-3 px-3">Idade</th>
+                <th class="py-3 px-3">WhatsApp</th>
+                <th class="py-3 px-3">Emergência / Resp.</th>
+                <th class="py-3 px-3">Imagem</th>
+                <th class="py-3 px-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body" class="divide-y divide-slate-800/80 bg-slate-900/50">
+              <tr>
+                <td colspan="7" class="py-8 text-center text-slate-400">Aguardando inscrições...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL: LINK PARA BIO E STORIES DO INSTAGRAM -->
+    <div id="share-modal" class="no-print hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-slate-900 border-2 border-neon-green rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-neon-green relative">
+        <button type="button" onclick="closeShareModal()" class="absolute top-4 right-4 p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <h3 class="font-graffiti text-2xl sm:text-3xl text-neon-yellow tracking-wide uppercase text-center">
+          Divulgar no Instagram
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 text-center mt-1 mb-4">
+          Copie o link direto abaixo para colocar na <strong>Bio do Instagram</strong> e na figurinha de <strong>Link</strong>:
+        </p>
+
+        <div class="space-y-3">
+          <div class="flex gap-2">
+            <input type="text" id="share-url-input" readonly class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200">
+            <button type="button" onclick="copyShareLink()" class="px-4 py-2.5 rounded-xl bg-neon-green text-black font-street font-bold text-xs uppercase shrink-0 hover:brightness-110 transition">
+              Copiar Link
+            </button>
+          </div>
+          <p id="copy-feedback" class="text-xs text-neon-green font-semibold hidden text-center">
+            ✔ Link copiado! Agora é só colar no Instagram ou WhatsApp.
+          </p>
+
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 space-y-1.5">
+            <div class="font-street font-bold text-neon-yellow uppercase">Dica rápida para o Instagram:</div>
+            <p>1. Vá em <strong>Editar Perfil &gt; Links</strong> e cole este endereço.</p>
+            <p>2. Nos Stories, poste o pôster oficial do evento e adicione a figurinha <strong>LINK</strong> com o texto <em>"INSCREVA-SE AQUI"</em>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOLHA PARA IMPRESSÃO A4 EM COR CLARA (PREENCHIMENTO COM CANETA AZUL OU PRETA, SEM QR CODE) -->
+    <div class="hidden print-only print-sheet font-sans text-black">
+      <!-- Cabeçalho Claro com Logo Oficial -->
+      <table style="width: 100%; border-collapse: collapse; border: 2px solid #15803d; background-color: #f8fafc; margin-bottom: 8px;">
+        <tr>
+          <td style="width: 28mm; text-align: center; border-right: 2px solid #15803d; background-color: #0b131e; padding: 4px;">
+            <img
+              src="poster_formigaz_2026.jpg"
+              alt="Logo Formiga'z"
+              style="width: 25mm; height: auto; display: block; margin: 0 auto;"
+            >
+          </td>
+          <td style="padding: 8px 12px; vertical-align: middle;">
+            <div style="font-size: 9pt; font-weight: 800; color: #15803d; text-transform: uppercase;">Ficha Oficial de Inscrição Presencial</div>
+            <div style="font-family: 'Impact', 'Arial Black', sans-serif; font-size: 20pt; line-height: 1.05; color: #0f172a; text-transform: uppercase;">
+              1º CAMPEONATO <span style="color: #15803d;">FORMIGA'Z</span> STREET INLINE 2026
+            </div>
+            <div style="font-size: 9.5pt; color: #0f172a; margin-top: 4px; border-top: 1px solid #cbd5e1; padding-top: 4px;">
+              <strong>Data:</strong> 12/12/2026 às 8:30h &nbsp;|&nbsp; <strong>Local:</strong> Pista Formigueiro (Rua Ursulina Visinoni, 500)<br>
+              <strong>Atrações:</strong> Música &amp; Recreação para Crianças
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <div style="font-size: 9pt; font-weight: 700; background-color: #f1f5f9; border-left: 4px solid #15803d; padding: 4px 8px; margin-bottom: 8px;">
+        Preencher com caneta azul ou preta em letra legível. Campos com '*' são obrigatórios.
+      </div>
+
+      <!-- Dados Pessoais -->
+      <div style="border: 1.5px solid #0f172a; margin-bottom: 8px;">
+        <div style="background-color: #15803d; color: #ffffff; font-size: 9.5pt; font-weight: 800; text-transform: uppercase; padding: 3px 8px;">
+          Dados Pessoais
+        </div>
+        <div style="padding: 8px; font-size: 10pt; line-height: 1.8;">
+          <div><strong>Nome completo *:</strong> ___________________________________________________________________________</div>
+          <div>
+            <strong>Data de nascimento *:</strong> ____/____/________ &nbsp;&nbsp;&nbsp;
+            <strong>CPF *:</strong> __________________________ &nbsp;&nbsp;&nbsp;
+            <strong>WhatsApp (DDD) *:</strong> (____) _______________
+          </div>
+        </div>
+      </div>
+
+      <!-- Modalidade -->
+      <div style="border: 1.5px solid #0f172a; margin-bottom: 8px;">
+        <div style="background-color: #15803d; color: #ffffff; font-size: 9.5pt; font-weight: 800; text-transform: uppercase; padding: 3px 8px;">
+          Qual modalidade você planeja participar? *
+        </div>
+        <div style="padding: 8px; font-size: 10pt;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+              <td style="width: 33%;"><strong>[ &nbsp; ] ESTREANTE</strong> <span style="font-size: 9pt;">(Gratuita)</span></td>
+              <td style="width: 33%;"><strong>[ &nbsp; ] INICIANTE</strong> <span style="font-size: 9pt;">(Gratuita)</span></td>
+              <td style="width: 34%;"><strong>[ &nbsp; ] OPEN</strong> <strong style="font-size: 9.5pt; color: #b45309;">(Taxa: R$ 20,00)</strong></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Segurança -->
+      <div style="border: 1.5px solid #0f172a; margin-bottom: 8px;">
+        <div style="background-color: #15803d; color: #ffffff; font-size: 9.5pt; font-weight: 800; text-transform: uppercase; padding: 3px 8px;">
+          Segurança
+        </div>
+        <div style="padding: 8px; font-size: 10pt;">
+          <strong>WhatsApp / contato de emergência do responsável (se menor de idade) *:</strong> (____) _____________________ Nome: _____________________
+        </div>
+      </div>
+
+      <!-- Menor de 18 anos -->
+      <div style="border: 1.5px solid #0f172a; margin-bottom: 8px;">
+        <div style="background-color: #15803d; color: #ffffff; font-size: 9.5pt; font-weight: 800; text-transform: uppercase; padding: 3px 8px;">
+          Menor de 18 anos: Responsável Legal (Obrigatório se menor de idade)
+        </div>
+        <div style="padding: 8px; font-size: 10pt; line-height: 1.8;">
+          <div>
+            <strong>Nome completo do responsável *:</strong> ___________________________________________
+            <strong>CPF *:</strong> _______________________
+          </div>
+          <div>
+            <strong>[ &nbsp; ] Autorizo a participação do menor e assumo, como responsável legal, o termo abaixo. *</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Termo de Responsabilidade -->
+      <div style="border: 1.5px solid #0f172a;">
+        <div style="background-color: #15803d; color: #ffffff; font-size: 9.5pt; font-weight: 800; text-transform: uppercase; padding: 3px 8px;">
+          Termo de Responsabilidade e Uso de Imagem
+        </div>
+        <div style="padding: 8px; font-size: 9.5pt; line-height: 1.45;">
+          <p style="margin: 0 0 8px 0; text-align: justify;">
+            Declaro estar ciente dos riscos de quedas e lesões, também estou ciente de estar em condições físicas para participar e comprometo-me a usar equipamentos de proteção conforme exigência do evento. Isenta organização de responsabilidades, autorizo o tratamento de dados (LGPD) e o uso de minha imagem (fotos/ vídeos).
+          </p>
+          <div style="border-top: 1px solid #cbd5e1; padding-top: 6px; line-height: 1.7;">
+            <div><strong>[ &nbsp; ] Li e concordo com o Termo de Responsabilidade *</strong></div>
+            <div>
+              <strong>Autorização de uso de imagem (fotos e vídeos do evento) *:</strong> &nbsp;&nbsp;
+              [ &nbsp; ] Autorizo &nbsp;&nbsp;&nbsp; [ &nbsp; ] Não autorizo
+            </div>
+          </div>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 14px; text-align: center;">
+            <tr>
+              <td style="width: 32%;">
+                ____ / ____ / 2026<br>
+                <strong>Data</strong>
+              </td>
+              <td style="width: 68%;">
+                ____________________________________________________________<br>
+                <strong>Assinatura do Participante (ou Responsável Legal se menor) *</strong>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão Realizar Pagamento -->
+    <div id="wrap-btn-pix" class="pt-1.5">
+      <button
+        type="button"
+        onclick="toggleAreaPix()"
+        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-300 via-neon-yellow to-amber-400 text-black font-graffiti text-2xl sm:text-3xl tracking-wider uppercase shadow-neon-yellow ring-2 ring-neon-yellow/80 hover:brightness-110 active:scale-[0.99] transition cursor-pointer flex flex-wrap items-center justify-center gap-2.5"
+      >
+        <i data-lucide="qr-code" class="w-6 h-6 text-black shrink-0"></i>
+        <span>REALIZAR PAGAMENTO</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-black text-neon-yellow font-street font-extrabold text-xs sm:text-sm tracking-normal">
+          PIX OPEN • R$ 20 / R$ 40
+        </span>
+      </button>
+    </div>
+
+    <!-- Área do Pix (abre ao clicar em REALIZAR PAGAMENTO) -->
+    <div id="box-pix-pagamento" class="hidden mt-3 rounded-2xl bg-slate-950 border-2 border-neon-yellow p-5 sm:p-6 shadow-neon-yellow space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neon-yellow/30 pb-3">
+        <span class="font-street font-extrabold text-sm sm:text-base uppercase tracking-wider text-neon-yellow flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-neon-yellow animate-ping"></span>
+          Pagamento via Pix • Modalidade Open
+        </span>
+        <span id="pix-valor-badge" class="text-xs sm:text-sm px-3 py-1 rounded-full bg-neon-yellow text-black font-street font-extrabold uppercase">
+          1 cat.: R$ 20,00 | 2 cat.: R$ 40,00
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-slate-900 border border-neon-green/40 p-4 space-y-3 text-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <span class="text-slate-400">Recebedor:</span>
+          <strong class="text-white text-base">NICOLAS AFONSO BUENO MENDES</strong>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <span class="text-slate-400">Valor a pagar:</span>
+          <strong id="pix-valor-total" class="text-neon-yellow font-street text-base sm:text-lg">
+            R$ 20,00 (1 categoria) ou R$ 40,00 (2 categorias)
+          </strong>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-1 border-t border-slate-800">
+          <span class="text-slate-400">Chave Pix (CPF):</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <strong id="pix-chave-form" class="px-3 py-1 rounded-lg bg-black border border-neon-green/50 font-mono text-base sm:text-lg text-neon-green tracking-wider">13786572925</strong>
+            <button
+              type="button"
+              onclick="copiarChavePixForm()"
+              class="px-3.5 py-1.5 rounded-lg bg-neon-green text-black font-street font-extrabold text-xs sm:text-sm uppercase shadow-neon-green hover:brightness-110 transition cursor-pointer"
+            >
+              Copiar chave
+            </button>
+            <span id="pix-feedback-form" class="hidden text-xs font-bold text-neon-green">
+              Chave copiada!
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aviso de envio do comprovante por e-mail -->
+      <div class="rounded-xl bg-amber-950/70 border-2 border-neon-yellow p-4 text-xs sm:text-sm text-amber-100 leading-relaxed flex items-start gap-3">
+        <i data-lucide="mail-warning" class="w-5 h-5 text-neon-yellow shrink-0 mt-0.5"></i>
+        <div>
+          <strong class="text-neon-yellow uppercase block mb-0.5">Envie o comprovante por e-mail:</strong>
+          Após realizar o pagamento via Pix, envie o comprovante para
+          <a href="mailto:nicolasafonsobue@gmail.com" class="underline font-bold text-white">nicolasafonsobue@gmail.com</a>
+          com o nome completo do atleta para validar a inscrição.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function atualizarValorPixOpen() {
+        const badgeEl = document.getElementById('pix-valor-badge');
+        const totalEl = document.getElementById('pix-valor-total');
+        if (!badgeEl || !totalEl) return;
+
+        const nivelEl = document.querySelector('input[name="nivel"]:checked');
+        const nivel = nivelEl ? nivelEl.value : '';
+        const qtdCats = document.querySelectorAll('input[name="categorias"]:checked').length;
+
+        if (nivel === 'Open' && qtdCats === 1) {
+          badgeEl.textContent = '1 categoria • R$ 20,00';
+          totalEl.textContent = 'R$ 20,00 (1 categoria Open)';
+        } else if (nivel === 'Open' && qtdCats >= 2) {
+          badgeEl.textContent = '2 categorias • R$ 40,00';
+          totalEl.textContent = 'R$ 40,00 (2 categorias Open: Street + Mini ramp)';
+        } else if (nivel === 'Estreante' || nivel === 'Iniciante') {
+          badgeEl.textContent = 'Modalidade Gratuita';
+          totalEl.textContent = 'R$ 0,00 (Inscrição gratuita para ' + nivel + ')';
+        } else {
+          badgeEl.textContent = '1 cat.: R$ 20,00 | 2 cat.: R$ 40,00';
+          totalEl.textContent = 'R$ 20,00 (1 categoria) ou R$ 40,00 (2 categorias)';
+        }
+      }
+
+      function toggleAreaPix() {
+        const box = document.getElementById('box-pix-pagamento');
+        if (!box) return;
+        atualizarValorPixOpen();
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('input[name="nivel"], input[name="categorias"]').forEach(el => {
+          el.addEventListener('change', atualizarValorPixOpen);
+        });
+
+        // Oculta automaticamente a área do Pix se o usuário entrar na aba do Organizador
+        const btnAdmin = document.getElementById('tab-btn-admin');
+        if (btnAdmin) {
+          btnAdmin.addEventListener('click', () => {
+            const box = document.getElementById('box-pix-pagamento');
+            if (box) box.classList.add('hidden');
+          });
+        }
+      });
+
+      function copiarChavePixForm() {
+        const chaveEl = document.getElementById('pix-chave-form');
+        const feedbackEl = document.getElementById('pix-feedback-form');
+        if (!chaveEl) return;
+
+        const chave = chaveEl.textContent.trim();
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(chave)
+            .then(() => mostrarFeedbackPixForm(feedbackEl))
+            .catch(() => copiarFallbackPixForm(chave, feedbackEl));
+        } else {
+          copiarFallbackPixForm(chave, feedbackEl);
+        }
+      }
+
+      function copiarFallbackPixForm(texto, feedbackEl) {
+        const temp = document.createElement('textarea');
+        temp.value = texto;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        mostrarFeedbackPixForm(feedbackEl);
+      }
+
+      function mostrarFeedbackPixForm(feedbackEl) {
+        if (!feedbackEl) return;
+        feedbackEl.classList.remove('hidden');
+        setTimeout(() => {
+          feedbackEl.classList.add('hidden');
+        }, 2500);
+      }
+    </script>
+
+    <!-- Rodapé Oficial (na última linha da página) -->
+    <footer class="mt-8 pt-4 border-t border-slate-800/80 text-center text-xs text-slate-400 space-y-1">
+      <div class="font-street font-bold text-slate-300 uppercase">
+        1º Campeonato Formiga'z Street Inline 2026
+      </div>
+      <div>
+        Data: 12/12/2026 às 8:30h • Local: Pista Formigueiro (Rua Ursulina Visinoni, 500 - CIC)
+      </div>
+      <div class="text-neon-green/90">
+        Atrações: Música E Recreação para Crianças
+      </div>
+    </footer>
+  </main>
+
+  <!-- Persistência Local (localStorage) + Planilha Google (Google Apps Script) -->
+  <script>
+    const APPS_SCRIPT_URL = 'COLE_AQUI_A_URL_DO_SEU_WEB_APP';
+    const STORAGE_KEY = 'formigaz_street_inline_2026_inscricoes';
+    const memoryFallback = [];
+
+    function isStorageAvailable() {
+      try {
+        const testKey = '__formigaz_test__';
+        window.localStorage.setItem(testKey, '1');
+        window.localStorage.removeItem(testKey);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    const storageSupported = isStorageAvailable();
+
+    function salvarLocalStorage() {
+      try {
+        if (storageSupported) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(allRegistrations));
+        } else {
+          memoryFallback.length = 0;
+          memoryFallback.push(...allRegistrations);
+        }
+      } catch (e) {
+        memoryFallback.length = 0;
+        memoryFallback.push(...allRegistrations);
+      }
+    }
+
+    function lerLocalStorage() {
+      try {
+        if (storageSupported) {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [...memoryFallback];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [...memoryFallback];
+        }
+        return [...memoryFallback];
+      } catch (e) {
+        return [...memoryFallback];
+      }
+    }
+
+    let allRegistrations = [];
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    function mesclarInscricoes(remotas, locais) {
+      const mapa = new Map();
+      [...locais, ...remotas].forEach(item => {
+        if (!item) return;
+        const chave = String(item.id || `${item.cpf || ''}_${item.nome || ''}_${item.criadoEm || ''}`);
+        if (!mapa.has(chave)) {
+          mapa.set(chave, item);
+        }
+      });
+      return Array.from(mapa.values()).sort((a, b) =>
+        String(b.criadoEm || '').localeCompare(String(a.criadoEm || ''))
+      );
+    }
+
+    async function carregarInscricoes() {
+      allRegistrations = lerLocalStorage();
+      updateStatsAndTable();
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('COLE_AQUI')) {
+        return;
+      }
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          allRegistrations = mesclarInscricoes(data, lerLocalStorage());
+          salvarLocalStorage();
+          updateStatsAndTable();
+        }
+      } catch (err) {
+        console.error('Erro ao carregar inscrições da planilha (mantendo dados locais):', err);
+      }
+    }
+
+    function updateStatsAndTable() {
+      const total = allRegistrations.length;
+      const estreante = allRegistrations.filter(r => r.nivel === 'Estreante' || r.modalidade === 'Estreante').length;
+      const iniciante = allRegistrations.filter(r => r.nivel === 'Iniciante' || r.modalidade === 'Iniciante').length;
+      const openRows = allRegistrations.filter(r => r.nivel === 'Open' || r.modalidade === 'Open');
+      const open = openRows.length;
+      const revenue = openRows.reduce((sum, r) => {
+        if (typeof r.valorTaxa === 'number' && !isNaN(r.valorTaxa)) return sum + r.valorTaxa;
+        const qtdCats = Array.isArray(r.categorias) && r.categorias.length ? r.categorias.length : 1;
+        return sum + (qtdCats * 20);
+      }, 0);
+
+      const badge = document.getElementById('badge-count');
+      if (badge) badge.textContent = total;
+      if (document.getElementById('stat-total')) document.getElementById('stat-total').textContent = total;
+      if (document.getElementById('stat-estreante')) document.getElementById('stat-estreante').textContent = estreante;
+      if (document.getElementById('stat-iniciante')) document.getElementById('stat-iniciante').textContent = iniciante;
+      if (document.getElementById('stat-open')) document.getElementById('stat-open').textContent = open;
+      if (document.getElementById('stat-revenue')) {
+        document.getElementById('stat-revenue').textContent = `R$ ${revenue.toFixed(2).replace('.', ',')}`;
+      }
+
+      filterAndRenderTable();
+    }
+
+    function filterAndRenderTable() {
+      const searchEl = document.getElementById('admin-search');
+      const filterEl = document.getElementById('admin-filter-cat');
+      const term = (searchEl ? searchEl.value : '').toLowerCase().trim();
+      const cat = filterEl ? filterEl.value : '';
+
+      const filtered = allRegistrations.filter(item => {
+        const cats = Array.isArray(item.categorias) ? item.categorias : [];
+        const matchCat = !cat ||
+          item.nivel === cat ||
+          item.modalidade === cat ||
+          cats.includes(cat);
+        const matchTerm = !term ||
+          String(item.nome || '').toLowerCase().includes(term) ||
+          String(item.cpf || '').includes(term) ||
+          String(item.whatsapp || '').includes(term);
+        return matchCat && matchTerm;
+      });
+
+      renderAdminTable(filtered);
+    }
+
+    function renderAdminTable(rows) {
+      const tbody = document.getElementById('admin-table-body');
+      if (!tbody) return;
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Nenhuma inscrição registrada ainda.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const nivelAtual = r.nivel || r.modalidade || '';
+        const isOpen = nivelAtual === 'Open';
+        const taxaLabel = r.taxa || (isOpen ? 'Taxa: R$ 20,00' : 'Gratuita');
+        const catBadge = nivelAtual === 'Estreante'
+          ? 'bg-neon-yellow/15 text-neon-yellow border-neon-yellow/40'
+          : nivelAtual === 'Iniciante'
+            ? 'bg-neon-green/15 text-neon-green border-neon-green/40'
+            : 'bg-pink-500/15 text-pink-400 border-pink-500/40';
+
+        const minorInfo = r.menorIdade
+          ? `<div class="text-[11px] text-amber-300 font-semibold">Resp: ${escapeHtml(r.responsavelNome)} (${escapeHtml(r.responsavelCpf)})</div>`
+          : '';
+
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-3">
+              <div class="font-bold text-white">${escapeHtml(r.nome)}</div>
+              <div class="text-[11px] text-slate-400">CPF: ${escapeHtml(r.cpf)}</div>
+            </td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-md border text-xs font-street font-bold uppercase ${catBadge}">
+                ${escapeHtml(r.modalidade || nivelAtual)}
+              </span>
+              <div class="text-[10px] mt-0.5 ${isOpen ? 'text-neon-yellow font-bold' : 'text-slate-400'}">
+                ${escapeHtml(taxaLabel)}
+              </div>
+            </td>
+            <td class="py-3 px-3 text-slate-200">
+              ${r.idade != null && r.idade !== '' ? r.idade + ' anos' : '-'}
+              ${r.menorIdade ? '<span class="block text-[10px] text-neon-yellow font-bold">MENOR</span>' : ''}
+            </td>
+            <td class="py-3 px-3 text-slate-200 font-mono text-xs">${escapeHtml(r.whatsapp)}</td>
+            <td class="py-3 px-3">
+              <div class="text-xs text-slate-300">${escapeHtml(r.emergencia || '-')}</div>
+              ${minorInfo}
+            </td>
+            <td class="py-3 px-3 text-xs">
+              <span class="${r.usoImagem === 'Autorizo' ? 'text-neon-green' : 'text-slate-400'} font-semibold">
+                ${escapeHtml(r.usoImagem)}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <button
+                type="button"
+                onclick="deleteRegistration('${escapeHtml(r.id)}')"
+                class="px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-700 text-red-200 text-xs font-street font-bold uppercase border border-red-500/40 transition inline-flex items-center gap-1"
+              >
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Excluir</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    window.deleteRegistration = async function(id) {
+      if (!id) return;
+
+      allRegistrations = allRegistrations.filter(item => String(item.id) !== String(id));
+      salvarLocalStorage();
+      updateStatsAndTable();
+
+      if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes('COLE_AQUI')) {
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'delete', id })
+          });
+          setTimeout(carregarInscricoes, 600);
+        } catch (err) {
+          console.error('Erro ao excluir na planilha:', err);
+        }
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function calculateAge(birthDateStr) {
+      if (!birthDateStr) return null;
+      const today = new Date();
+      const birth = new Date(birthDateStr + 'T00:00:00');
+      let age = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+        age--;
+      }
+      return age;
+    }
+
+    const nascimentoInput = document.getElementById('nascimento');
+    const minorSection = document.getElementById('minor-section');
+    const ageBadge = document.getElementById('age-badge');
+    const emergReqLabel = document.getElementById('emerg-req-label');
+
+    if (nascimentoInput) {
+      nascimentoInput.addEventListener('change', () => {
+        const age = calculateAge(nascimentoInput.value);
+        if (age === null || isNaN(age)) {
+          ageBadge.classList.add('hidden');
+          minorSection.classList.add('hidden');
+          return;
+        }
+
+        ageBadge.classList.remove('hidden');
+        if (age < 18) {
+          ageBadge.textContent = `Idade: ${age} anos (Menor de 18 – Preencha a Seção 4 abaixo)`;
+          ageBadge.className = 'mt-1.5 text-xs font-street font-bold text-neon-yellow';
+          minorSection.classList.remove('hidden');
+          emergReqLabel.innerHTML = '<span class="text-neon-yellow font-bold">* (Obrigatório para menor de idade)</span>';
+        } else {
+          ageBadge.textContent = `Idade: ${age} anos (Maior de idade)`;
+          ageBadge.className = 'mt-1.5 text-xs font-street font-bold text-neon-green';
+          minorSection.classList.add('hidden');
+          emergReqLabel.textContent = '(obrigatório se menor de idade)';
+        }
+      });
+    }
+
+    function maskCPF(value) {
+      return value
+        .replace(/\D/g, '')
+        .slice(0, 11)
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    }
+
+    function maskPhone(value) {
+      const digits = value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length <= 10) {
+        return digits.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{4})(\d)/, '$1-$2');
+      }
+      return digits.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
+    }
+
+    const cpfEl = document.getElementById('cpf');
+    const respCpfEl = document.getElementById('resp_cpf');
+    const whatsEl = document.getElementById('whatsapp');
+    if (cpfEl) cpfEl.addEventListener('input', e => e.target.value = maskCPF(e.target.value));
+    if (respCpfEl) respCpfEl.addEventListener('input', e => e.target.value = maskCPF(e.target.value));
+    if (whatsEl) whatsEl.addEventListener('input', e => e.target.value = maskPhone(e.target.value));
+
+    const adminSearch = document.getElementById('admin-search');
+    const adminFilter = document.getElementById('admin-filter-cat');
+    if (adminSearch) adminSearch.addEventListener('input', filterAndRenderTable);
+    if (adminFilter) adminFilter.addEventListener('change', filterAndRenderTable);
+
+    document.getElementById('registration-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const errors = [];
+      const nome = document.getElementById('nome').value.trim();
+      const nascimento = document.getElementById('nascimento').value;
+      const cpf = document.getElementById('cpf').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+
+      const nivelEl = document.querySelector('input[name="nivel"]:checked');
+      const nivel = nivelEl ? nivelEl.value : '';
+
+      const categorias = Array.from(
+        document.querySelectorAll('input[name="categorias"]:checked')
+      ).map(el => el.value);
+
+      const emergencia = document.getElementById('emergencia').value.trim();
+      const aceiteTermo = document.getElementById('aceite_termo').checked;
+      const imagemEl = document.querySelector('input[name="uso_imagem"]:checked');
+      const usoImagem = imagemEl ? imagemEl.value : '';
+
+      const idade = calculateAge(nascimento);
+      const menorIdade = idade !== null && idade < 18;
+
+      const respNome = document.getElementById('resp_nome').value.trim();
+      const respCpf = document.getElementById('resp_cpf').value.trim();
+      const respAutoriza = document.getElementById('resp_autoriza').checked;
+
+      if (!nome) errors.push('Informe o nome completo.');
+      if (!nascimento) errors.push('Informe a data de nascimento.');
+      if (cpf.replace(/\D/g, '').length !== 11) errors.push('Informe um CPF válido com 11 dígitos.');
+      if (whatsapp.replace(/\D/g, '').length < 10) errors.push('Informe um WhatsApp válido com DDD.');
+
+      if (!nivel) errors.push('Escolha o seu nível (Estreante, Iniciante ou Open).');
+      if (categorias.length === 0) errors.push('Escolha pelo menos uma categoria (Street ou Mini ramp).');
+      if (nivel === 'Estreante' && categorias.includes('Mini ramp')) {
+        errors.push('A categoria Mini ramp não é permitida para Estreante.');
+      }
+
+      if (menorIdade) {
+        if (!emergencia) errors.push('Informe o WhatsApp / contato de emergência do responsável.');
+        if (!respNome) errors.push('Informe o nome completo do responsável legal.');
+        if (respCpf.replace(/\D/g, '').length !== 11) errors.push('Informe o CPF válido do responsável legal.');
+        if (!respAutoriza) errors.push('Autorize a participação do menor.');
+      }
+
+      if (!aceiteTermo) errors.push('É obrigatório aceitar o Termo de Responsabilidade.');
+      if (!usoImagem) errors.push('Informe a autorização de uso de imagem.');
+
+      const alertBox = document.getElementById('validation-alert');
+      const alertList = document.getElementById('validation-list');
+
+      if (errors.length > 0) {
+        alertList.innerHTML = errors.map(err => `<li>${err}</li>`).join('');
+        alertBox.classList.remove('hidden');
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      alertBox.classList.add('hidden');
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Enviando inscrição...</span>';
+
+      const valorTaxa = nivel === 'Open' ? categorias.length * 20 : 0;
+      const taxa = valorTaxa > 0
+        ? `R$ ${valorTaxa.toFixed(2).replace('.', ',')}`
+        : 'Gratuita';
+      const modalidade = `${nivel} - ${categorias.join(' / ')}`;
+
+      const payload = {
+        id: String(Date.now()),
+        nome,
+        nascimento,
+        idade,
+        menorIdade,
+        cpf,
+        whatsapp,
+        nivel,
+        categorias,
+        modalidade,
+        taxa,
+        valorTaxa,
+        emergencia,
+        responsavelNome: menorIdade ? respNome : '',
+        responsavelCpf: menorIdade ? respCpf : '',
+        autorizacaoResponsavel: menorIdade ? respAutoriza : false,
+        aceiteTermo: true,
+        usoImagem,
+        evento: "1º Campeonato Formiga'z Street Inline 2026",
+        criadoEm: new Date().toISOString()
+      };
+
+      try {
+        allRegistrations.unshift(payload);
+        salvarLocalStorage();
+        updateStatsAndTable();
+
+        if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes('COLE_AQUI')) {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        const receiptBox = document.getElementById('receipt-box');
+        if (receiptBox) {
+          receiptBox.innerHTML = `
+            <div><span class="text-slate-400">Atleta:</span> <strong class="text-white">${escapeHtml(nome)}</strong></div>
+            <div><span class="text-slate-400">Nível e Categorias:</span> <strong class="text-neon-green">${escapeHtml(modalidade)}</strong> (${taxa})</div>
+            <div><span class="text-slate-400">CPF:</span> <span class="text-slate-200">${escapeHtml(cpf)}</span></div>
+            <div><span class="text-slate-400">WhatsApp:</span> <span class="text-slate-200">${escapeHtml(whatsapp)}</span></div>
+            <div><span class="text-slate-400">Uso de Imagem:</span> <span class="text-slate-200">${escapeHtml(usoImagem)}</span></div>
+            <div><span class="text-slate-400">Termo de Responsabilidade:</span> <span class="text-neon-yellow font-bold">Aceito ✔</span></div>
+          `;
+        }
+
+        document.getElementById('view-form').classList.add('hidden');
+        const viewSuccess = document.getElementById('view-success');
+        if (viewSuccess) viewSuccess.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('Erro ao salvar inscrição:', err);
+        alertList.innerHTML = '<li>Erro ao salvar inscrição. Tente novamente.</li>';
+        alertBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="send" class="w-6 h-6 stroke-[2.5]"></i><span>Enviar Inscrição Online</span>';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+    });
+
+    window.switchTab = function(tab) {
+      const formView = document.getElementById('view-form');
+      const successView = document.getElementById('view-success');
+      const adminView = document.getElementById('view-admin');
+      const btnForm = document.getElementById('tab-btn-form');
+      const btnAdmin = document.getElementById('tab-btn-admin');
+      const wrapBtnPix = document.getElementById('wrap-btn-pix');
+      const boxPix = document.getElementById('box-pix-pagamento');
+
+      if (tab === 'admin') {
+        if (formView) formView.classList.add('hidden');
+        if (successView) successView.classList.add('hidden');
+        if (adminView) adminView.classList.remove('hidden');
+        if (btnAdmin) btnAdmin.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-street font-bold transition bg-neon-green text-black shadow-neon-green flex items-center gap-1.5';
+        if (btnForm) btnForm.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-street font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700';
+
+        if (wrapBtnPix) wrapBtnPix.classList.add('hidden');
+        if (boxPix) boxPix.classList.add('hidden');
+        carregarInscricoes();
+      } else {
+        if (adminView) adminView.classList.add('hidden');
+        if (successView) successView.classList.add('hidden');
+        if (formView) formView.classList.remove('hidden');
+        if (btnForm) btnForm.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-street font-bold transition bg-neon-green text-black shadow-neon-green';
+        if (btnAdmin) btnAdmin.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-street font-bold transition bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1.5';
+
+        if (wrapBtnPix) wrapBtnPix.classList.remove('hidden');
+      }
+    };
+
+    window.resetFormForNew = function() {
+      document.getElementById('registration-form').reset();
+      document.getElementById('age-badge').classList.add('hidden');
+      document.getElementById('minor-section').classList.add('hidden');
+
+      const chkMiniRamp = document.getElementById('chk-cat-miniramp');
+      const lblMiniRamp = document.getElementById('lbl-cat-miniramp');
+      const boxMiniRamp = document.getElementById('box-cat-miniramp');
+      const descMiniRamp = document.getElementById('desc-cat-miniramp');
+      const badgeMiniRamp = document.getElementById('badge-cat-miniramp');
+      const taxaAviso = document.getElementById('taxa-aviso');
+
+      if (chkMiniRamp) {
+        chkMiniRamp.disabled = false;
+        chkMiniRamp.checked = false;
+      }
+      if (lblMiniRamp) {
+        lblMiniRamp.classList.remove('cursor-not-allowed', 'opacity-50');
+        lblMiniRamp.classList.add('cursor-pointer');
+      }
+      if (boxMiniRamp) {
+        boxMiniRamp.classList.remove('border-red-900/60', 'bg-red-950/20');
+      }
+      if (descMiniRamp) {
+        descMiniRamp.textContent = 'Iniciante e Open';
+      }
+      if (badgeMiniRamp) {
+        badgeMiniRamp.textContent = 'Selecionar';
+        badgeMiniRamp.className = 'px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-street font-bold text-xs text-neon-yellow uppercase';
+      }
+      if (taxaAviso) {
+        taxaAviso.classList.add('hidden');
+        taxaAviso.innerHTML = '';
+      }
+
+      const viewSuccess = document.getElementById('view-success');
+      if (viewSuccess) viewSuccess.classList.add('hidden');
+      document.getElementById('view-form').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.openShareModal = function() {
+      const publicUrl = 'https://sites.google.com/view/formigaz-street-2026/full-page-embed';
+      const modal = document.getElementById('share-modal');
+      const input = document.getElementById('share-url-input');
+      if (modal) modal.classList.remove('hidden');
+      if (input) input.value = publicUrl;
+    };
+
+    window.closeShareModal = function() {
+      const modal = document.getElementById('share-modal');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    window.copyShareLink = function() {
+      const input = document.getElementById('share-url-input');
+      if (!input) return;
+      input.select();
+      input.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      const feedback = document.getElementById('copy-feedback');
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 3500);
+      }
+    };
+
+    window.exportCSV = function() {
+      const headers = ['Nome', 'Nascimento', 'Idade', 'CPF', 'WhatsApp', 'Nivel', 'Categorias', 'Modalidade', 'Taxa', 'Emergencia', 'Menor_Idade', 'Responsavel_Nome', 'Responsavel_CPF', 'Uso_Imagem', 'Data_Inscricao'];
+      const csvRows = [headers.join(';')];
+
+      allRegistrations.forEach(r => {
+        const catsTexto = Array.isArray(r.categorias) ? r.categorias.join(' / ') : (r.categorias || '');
+        const taxaTexto = r.taxa || (r.nivel === 'Open' ? `R$ ${((Array.isArray(r.categorias) ? r.categorias.length : 1) * 20).toFixed(2).replace('.', ',')}` : 'Gratuita');
+
+        const row = [
+          r.nome,
+          r.nascimento,
+          r.idade,
+          r.cpf,
+          r.whatsapp,
+          r.nivel || '',
+          catsTexto,
+          r.modalidade,
+          taxaTexto,
+          r.emergencia,
+          r.menorIdade ? 'Sim' : 'Não',
+          r.responsavelNome,
+          r.responsavelCpf,
+          r.usoImagem,
+          r.criadoEm
+        ].map(val => `"${String(val ?? '').replace(/"/g, '""')}"`);
+        csvRows.push(row.join(';'));
+      });
+
+      const blob = new Blob(['\ufeff' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'inscricoes-formigaz-street-inline-2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    carregarInscricoes();
+  </script>
+</body>
+</html>
