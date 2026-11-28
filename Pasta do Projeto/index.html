@@ -113,7 +113,91 @@
       }
     }
   </style>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      getDocs,
+      onSnapshot,
+      serverTimestamp,
+      query,
+      where,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdUMrUzkXoivoCSJzd3z0m5sZRGGQQsUs",
+      authDomain: "formigaz-street-2026.firebaseapp.com",
+      projectId: "formigaz-street-2026",
+      storageBucket: "formigaz-street-2026.firebasestorage.app",
+      messagingSenderId: "751389658523",
+      appId: "1:751389658523:web:73e6aff720b409786fa53e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colRef = collection(db, "inscricoes_formigaz_2026");
+
+    window.firestoreSalvarInscricao = async function(dados) {
+      const docRef = await addDoc(colRef, {
+        ...dados,
+        status: dados.status || "Ativo",
+        criadoEm: dados.criadoEm || new Date().toISOString(),
+        atualizadoEm: serverTimestamp()
+      });
+      return docRef.id;
+    };
+
+    window.firestoreAtualizarStatus = async function(docId, novoStatus) {
+      if (!docId) return;
+      const idStr = String(docId);
+      const refDireto = doc(db, "inscricoes_formigaz_2026", idStr);
+      try {
+        await updateDoc(refDireto, {
+          status: novoStatus,
+          atualizadoEm: serverTimestamp()
+        });
+        return;
+      } catch (err) {
+        const snap = await getDocs(query(colRef, where("id", "==", idStr)));
+        if (!snap.empty) {
+          await Promise.all(
+            snap.docs.map((d) =>
+              updateDoc(doc(db, "inscricoes_formigaz_2026", d.id), {
+                status: novoStatus,
+                atualizadoEm: serverTimestamp()
+              })
+            )
+          );
+          return;
+        }
+        throw err;
+      }
+    };
+
+    let unsubscribeInscricoes = null;
+    window.firestoreEscutarInscricoes = function(onUpdate) {
+      if (unsubscribeInscricoes) unsubscribeInscricoes();
+      const q = query(colRef, orderBy("criadoEm", "desc"));
+      unsubscribeInscricoes = onSnapshot(q, (snapshot) => {
+        const itens = snapshot.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+          status: d.data().status || "Ativo"
+        }));
+        onUpdate(itens);
+      }, (err) => {
+        console.error("Erro na escuta em tempo real do Firestore:", err);
+      });
+    };
+  </script>
 </head>
+
 <body class="min-h-screen font-sans antialiased selection:bg-neon-green selection:text-black">
 
   <!-- Barra Superior de Navegação -->
@@ -1115,15 +1199,23 @@
     }
 
     function mesclarInscricoes(remotas, locais) {
-      const mapa = new Map();
-      [...locais, ...remotas].forEach(item => {
+      const mapaPorChave = new Map();
+      const chaveRegistro = (item) => {
+        const cpfLimpo = String(item.cpf || '').replace(/\D/g, '');
+        const momento = String(item.criadoEm || '');
+        if (cpfLimpo && momento) return `cpf_data:${cpfLimpo}_${momento}`;
+        return `id:${String(item.id || '')}_${String(item.nome || '')}_${momento}`;
+      };
+
+      [...(remotas || []), ...(locais || [])].forEach(item => {
         if (!item) return;
-        const chave = String(item.id || `${item.cpf || ''}_${item.nome || ''}_${item.criadoEm || ''}`);
-        if (!mapa.has(chave)) {
-          mapa.set(chave, item);
+        const chave = chaveRegistro(item);
+        if (!mapaPorChave.has(chave)) {
+          mapaPorChave.set(chave, item);
         }
       });
-      return Array.from(mapa.values()).sort((a, b) =>
+
+      return Array.from(mapaPorChave.values()).sort((a, b) =>
         String(b.criadoEm || '').localeCompare(String(a.criadoEm || ''))
       );
     }
@@ -1131,6 +1223,17 @@
     async function carregarInscricoes() {
       allRegistrations = lerLocalStorage();
       updateStatsAndTable();
+
+      if (!window.__firestoreListenerAtivo && typeof window.firestoreEscutarInscricoes === 'function') {
+        window.__firestoreListenerAtivo = true;
+        window.firestoreEscutarInscricoes((remotos) => {
+          allRegistrations = typeof mesclarInscricoes === 'function'
+            ? mesclarInscricoes(remotos, lerLocalStorage())
+            : remotos;
+          salvarLocalStorage();
+          updateStatsAndTable();
+        });
+      }
 
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('COLE_AQUI')) {
         return;
@@ -1249,14 +1352,23 @@
               </span>
             </td>
             <td class="py-3 px-3 text-right">
-              <button
-                type="button"
-                onclick="deleteRegistration('${escapeHtml(r.id)}')"
-                class="px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-700 text-red-200 text-xs font-street font-bold uppercase border border-red-500/40 transition inline-flex items-center gap-1"
-              >
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                <span>Excluir</span>
-              </button>
+              <div class="inline-flex items-center gap-1.5 justify-end flex-wrap">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold uppercase border border-slate-700 bg-slate-900 text-slate-200">${escapeHtml(r.status || 'Ativo')}</span>
+                <button
+                  type="button"
+                  onclick="alterarStatusInscricao('${escapeHtml(r.id)}', 'Cancelado')"
+                  class="px-2 py-1 rounded-lg bg-red-950/80 hover:bg-red-700 text-red-200 text-xs font-street font-bold uppercase border border-red-500/40 transition"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onclick="alterarStatusInscricao('${escapeHtml(r.id)}', 'Arquivado')"
+                  class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-street font-bold uppercase border border-slate-600 transition"
+                >
+                  Arquivar
+                </button>
+              </div>
             </td>
           </tr>
         `;
@@ -1267,12 +1379,25 @@
       }
     }
 
-    window.deleteRegistration = async function(id) {
+    window.alterarStatusInscricao = async function(id, novoStatus = 'Cancelado') {
       if (!id) return;
+      const rotulo = novoStatus === 'Arquivado' ? 'ARQUIVAR' : 'CANCELAR';
+      const confirmar = window.confirm(`Deseja realmente ${rotulo} esta inscrição? O registro será mantido no histórico.`);
+      if (!confirmar) return;
 
-      allRegistrations = allRegistrations.filter(item => String(item.id) !== String(id));
+      allRegistrations = allRegistrations.map(item =>
+        String(item.id) === String(id) ? { ...item, status: novoStatus } : item
+      );
       salvarLocalStorage();
       updateStatsAndTable();
+
+      if (typeof window.firestoreAtualizarStatus === 'function') {
+        try {
+          await window.firestoreAtualizarStatus(id, novoStatus);
+        } catch (err) {
+          console.error('Erro ao atualizar status no Firestore:', err);
+        }
+      }
 
       if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes('COLE_AQUI')) {
         try {
@@ -1280,13 +1405,16 @@
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'delete', id })
+            body: JSON.stringify({ action: 'status', id, status: novoStatus })
           });
-          setTimeout(carregarInscricoes, 600);
         } catch (err) {
-          console.error('Erro ao excluir na planilha:', err);
+          console.error('Erro ao sincronizar status na planilha:', err);
         }
       }
+    };
+
+    window.deleteRegistration = async function(id) {
+      return window.alterarStatusInscricao(id, 'Cancelado');
     };
 
     function escapeHtml(str) {
@@ -1461,7 +1589,14 @@
       };
 
       try {
-        allRegistrations.unshift(payload);
+        payload.status = 'Ativo';
+        if (typeof window.firestoreSalvarInscricao === 'function') {
+          const docId = await window.firestoreSalvarInscricao(payload);
+          if (docId) payload.id = docId;
+        }
+        allRegistrations = typeof mesclarInscricoes === 'function'
+          ? mesclarInscricoes([payload], allRegistrations)
+          : [payload, ...allRegistrations];
         salvarLocalStorage();
         updateStatsAndTable();
 
