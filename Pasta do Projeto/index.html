@@ -122,6 +122,7 @@
       doc,
       addDoc,
       updateDoc,
+      deleteDoc,
       getDocs,
       onSnapshot,
       serverTimestamp,
@@ -177,6 +178,19 @@
           return;
         }
         throw err;
+      }
+    };
+
+    window.firestoreExcluirInscricao = async function(docId) {
+      if (!docId) return;
+      const idStr = String(docId);
+      const refDireto = doc(db, "inscricoes_formigaz_2026", idStr);
+      try {
+        await deleteDoc(refDireto);
+      } catch (_) {}
+      const snap = await getDocs(query(colRef, where("id", "==", idStr)));
+      if (!snap.empty) {
+        await Promise.all(snap.docs.map((d) => deleteDoc(doc(db, "inscricoes_formigaz_2026", d.id))));
       }
     };
 
@@ -1368,6 +1382,13 @@
                 >
                   Arquivar
                 </button>
+                <button
+                  type="button"
+                  onclick="excluirDefinitivoInscricao('${escapeHtml(r.id)}')"
+                  class="px-2 py-1 rounded-lg bg-red-700/80 hover:bg-red-600 text-white text-xs font-street font-bold uppercase border border-red-400/50 transition"
+                >
+                  Excluir
+                </button>
               </div>
             </td>
           </tr>
@@ -1409,6 +1430,25 @@
           });
         } catch (err) {
           console.error('Erro ao sincronizar status na planilha:', err);
+        }
+      }
+    };
+
+
+    window.excluirDefinitivoInscricao = async function(id) {
+      if (!id) return;
+      const confirmar = window.confirm("ATENCAO: Deseja EXCLUIR DEFINITIVAMENTE esta inscricao do painel e do banco?");
+      if (!confirmar) return;
+
+      allRegistrations = allRegistrations.filter(item => String(item.id) !== String(id));
+      salvarLocalStorage();
+      updateStatsAndTable();
+
+      if (typeof window.firestoreExcluirInscricao === 'function') {
+        try {
+          await window.firestoreExcluirInscricao(id);
+        } catch (err) {
+          console.error('Erro ao excluir no Firestore:', err);
         }
       }
     };
